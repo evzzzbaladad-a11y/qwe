@@ -74,6 +74,7 @@ async function guess(){
 let g=document.getElementById("guess").value
 let res=await fetch("/guess",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({room,player,guess:g})})
 let data=await res.json()
+document.getElementById("guess").value = ""
 
 document.getElementById("lives").innerText=data.lives
 
